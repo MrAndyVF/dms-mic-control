@@ -7,6 +7,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -134,7 +135,7 @@ PluginComponent {
     Component {
         id: pillIcon
 
-        DankIcon {
+        DIcon {
             name: root.muted ? "mic_off" : "mic"
             size: root.iconSize
             color: root.muted ? (root.inUse ? Theme.error : Theme.surfaceVariantText) : (root.inUse ? Theme.primary : Theme.surfaceText)
@@ -239,7 +240,7 @@ PluginComponent {
             Row {
                 width: parent.width
 
-                DankActionButton {
+                DActionButton {
                     id: muteButton
                     anchors.verticalCenter: parent.verticalCenter
                     iconName: row.nodeMuted ? "mic_off" : row.iconName
@@ -247,7 +248,7 @@ PluginComponent {
                     onClicked: root.setMuted(row.node, !row.nodeMuted)
                 }
 
-                DankSlider {
+                DSlider {
                     anchors.verticalCenter: parent.verticalCenter
                     width: parent.width - muteButton.width
                     enabled: root.controlTargets(row.node).length > 0
